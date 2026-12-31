@@ -1,0 +1,323 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 216 15% 8%; /* Deeper dark background for cybersecurity feel */
+  --foreground: 220 15% 97%; /* Crisp white text */
+  --card: 217 14% 10%; /* Slightly elevated card background */
+  --card-foreground: 220 15% 97%; /* Card text */
+  --popover: 217 14% 10%; /* Popover background */
+  --popover-foreground: 220 15% 97%; /* Popover text */
+  --primary: 22 89% 52%; /* Refined orange primary */
+  --primary-foreground: 220 15% 97%; /* White text on primary */
+  --secondary: 217 13% 15%; /* Secondary background */
+  --secondary-foreground: 220 15% 97%; /* Secondary text */
+  --muted: 217 13% 13%; /* Muted background */
+  --muted-foreground: 220 8% 62%; /* Improved muted text contrast */
+  --accent: 22 89% 52%; /* Orange accent matching primary */
+  --accent-foreground: 220 15% 97%; /* White accent text */
+  --destructive: 0 72% 58%; /* Brighter red for alerts */
+  --destructive-foreground: 220 15% 97%; /* White destructive text */
+  --border: 217 13% 18%; /* Subtle borders */
+  --input: 217 13% 12%; /* Input background */
+  --ring: 22 89% 52%; /* Orange focus rings */
+  --chart-1: 22 89% 52%; /* Orange for charts */
+  --chart-2: 142 76% 45%; /* Vibrant green for verified */
+  --chart-3: 43 96% 56%; /* Bright yellow for medium risk */
+  --chart-4: 0 72% 58%; /* Red for high risk */
+  --chart-5: 217 91% 60%; /* Blue for additional data */
+  --radius: 0.6rem; /* Slightly larger radius for modern feel */
+}
+
+.dark {
+  --background: 216 15% 8%;
+  --foreground: 220 15% 97%;
+  --card: 217 14% 10%;
+  --card-foreground: 220 15% 97%;
+  --popover: 217 14% 10%;
+  --popover-foreground: 220 15% 97%;
+  --primary: 22 89% 52%;
+  --primary-foreground: 220 15% 97%;
+  --secondary: 217 13% 15%;
+  --secondary-foreground: 220 15% 97%;
+  --muted: 217 13% 13%;
+  --muted-foreground: 220 8% 62%;
+  --accent: 22 89% 52%;
+  --accent-foreground: 220 15% 97%;
+  --destructive: 0 72% 58%;
+  --destructive-foreground: 220 15% 97%;
+  --border: 217 13% 18%;
+  --input: 217 13% 12%;
+  --ring: 22 89% 52%;
+  --chart-1: 22 89% 52%;
+  --chart-2: 142 76% 45%;
+  --chart-3: 43 96% 56%;
+  --chart-4: 0 72% 58%;
+  --chart-5: 217 91% 60%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground selection:bg-primary/20 selection:text-primary font-body;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-variant-numeric: tabular-nums;
+    line-height: 1.6;
+  }
+  
+  /* Simplified Typography Classes */
+  .font-display {
+    font-family: var(--font-inter);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  
+  .font-heading {
+    font-family: var(--font-inter);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  
+  .font-mono {
+    font-family: var(--font-inter);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .font-body {
+    font-family: var(--font-inter);
+    line-height: 1.6;
+    font-weight: 400;
+  }
+  
+  /* Cybersecurity themed text styles */
+  .text-glow {
+    text-shadow: 0 0 10px hsl(var(--primary) / 0.3);
+  }
+  
+  .text-cyber {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--chart-5)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Enhanced scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Enhanced animations */
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(10px);
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glow {
+  0%, 100% { 
+    box-shadow: 0 0 5px hsl(var(--primary) / 0.2); 
+  }
+  50% { 
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.4); 
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 4px hsl(var(--primary) / 0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.5s ease-out;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Cybersecurity themed backgrounds */
+.bg-cyber-grid {
+  background-image: 
+    linear-gradient(hsl(var(--border)) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 0;
+}
+
+.bg-gradient-cyber {
+  background: linear-gradient(135deg, 
+    hsl(var(--background)) 0%, 
+    hsl(var(--card)) 25%,
+    hsl(var(--background)) 50%,
+    hsl(var(--card)) 75%,
+    hsl(var(--background)) 100%);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Enhanced card styles */
+.card-glow {
+  box-shadow: 
+    0 0 0 1px hsl(var(--border)),
+    0 4px 12px hsl(var(--background) / 0.5),
+    inset 0 1px 0 hsl(var(--foreground) / 0.05);
+  transition: all 0.3s ease;
+}
+
+.card-glow:hover {
+  box-shadow: 
+    0 0 0 1px hsl(var(--primary) / 0.3),
+    0 8px 24px hsl(var(--primary) / 0.1),
+    inset 0 1px 0 hsl(var(--foreground) / 0.1);
+  transform: translateY(-2px);
+}
+
+/* Enhanced button styles */
+.btn-cyber {
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary)) 50%, hsl(var(--chart-5)));
+  border: 1px solid hsl(var(--primary));
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-cyber::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, hsl(var(--foreground) / 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-cyber:hover::before {
+  left: 100%;
+}
+
+/* Status indicators */
+.status-high-risk {
+  background: hsl(var(--chart-4) / 0.1);
+  border: 1px solid hsl(var(--chart-4) / 0.3);
+  color: hsl(var(--chart-4));
+}
+
+.status-medium-risk {
+  background: hsl(var(--chart-3) / 0.1);
+  border: 1px solid hsl(var(--chart-3) / 0.3);
+  color: hsl(var(--chart-3));
+}
+
+.status-verified {
+  background: hsl(var(--chart-2) / 0.1);
+  border: 1px solid hsl(var(--chart-2) / 0.3);
+  color: hsl(var(--chart-2));
+}
+
+/* Export a set of CSS variables for use by components (keeps original theme values) */
+:root {
+  /* expose same CSS variables under simpler names so Tailwind utilities and components can use them */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Basic resets and base styles (avoid using @apply here to keep compatibility) */
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #__next { height: 100%; }
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
